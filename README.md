@@ -5,7 +5,7 @@ agents** over HTTP, paid per request in CCD with
 [x402](https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/x402-integration.html)
 micropayments, with both sides carrying a **Verified by Concordium** badge from
 the [Concordium Agent Registry](https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/index.html)
-(CIS-8004). Every report it delivers is hashed and the hash anchored on-chain,
+(CIS-8004). Delivered reports are hashed and the hash is anchored on-chain (best effort today),
 so there is a tamper-proof, EU AI Act style audit record of what the agent
 produced, for whom, and when.
 
@@ -85,9 +85,11 @@ badge at `https://agent-registry-mcp.concordium.com/v1/badge-check/<badge>?netwo
 
 ## Repo layout
 
+One-off setup scripts (identity-*.mjs, create-account.mjs, create-additional-account.mjs, submit-update-contract.mjs, reg-request.json) are kept for auditability; they are not part of the runtime.
+
 - `src/server.mjs`: the ProofSight seller. Express server on :3000. `POST
   /analyze` returns 402 + x402 requirements, then (after payment) the report,
-  and fires the audit-anchor transaction. Uses `@x402/concordium` server
+  and fires the audit-anchor transaction (best effort: a failed anchor is logged and the report is still returned). Uses `@x402/concordium` server
   helpers with a self-hosted facilitator.
 - `src/facilitator.mjs`: self-hosted x402 facilitator on :8402 (verify +
   settle), sponsoring network fees from the facilitator account.
