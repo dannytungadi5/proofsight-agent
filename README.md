@@ -6,7 +6,7 @@ agents** over HTTP, paid per request in CCD with
 micropayments, with both sides carrying a **Verified by Concordium** badge from
 the [Concordium Agent Registry](https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/index.html)
 (CIS-8004). Delivered reports are hashed and the hash is anchored on-chain (best effort today),
-so there is a tamper-proof, EU AI Act style audit record of what the agent
+so there is an EU AI Act style audit trail of what the agent
 produced, for whom, and when.
 
 Built by **Septian Panjaya** for the **Concordium Trusted Agents Hackathon** (Encode Club, Nov-Dec 2026).
