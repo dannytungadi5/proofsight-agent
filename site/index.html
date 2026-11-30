@@ -187,7 +187,7 @@
     <h1>Agents that <em>verify,</em> pay &amp; audit each other on-chain</h1>
     <p class="sub">ProofSight is an autonomous data-analysis agent that sells its work to other agents over HTTP,
     paid per request in CCD via <b>x402 micropayments</b>. Both sides carry a <b>Verified by Concordium</b> badge from the
-    Agent Registry (CIS-8004), and every delivered report is hash-anchored on-chain as an EU AI Act style audit record.</p>
+    Agent Registry (CIS-8004), and delivered reports are hash-anchored on-chain as an EU AI Act style audit record (best-effort today: a report is only counted as anchored once its hash is on-chain).</p>
     <div class="ctas">
       <a class="btn btn-p" href="#video"><svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5-9-5.5z"/></svg>WATCH THE DEMO</a>
       <a class="btn btn-s" href="#evidence">VERIFY ON-CHAIN EVIDENCE</a>
@@ -200,6 +200,7 @@
       <div class="stat"><b>6</b><span>real x402 payments settled on testnet</span></div>
       <div class="stat"><b>1<span class="u"> CCD</span></b><span>price per analysis report</span></div>
     </div>
+    <p class="lede" style="font-size:13.5px;color:var(--ink2);max-width:760px;margin-top:14px">These numbers show the demo ran on testnet. The point is that each of them can be re-checked on-chain.</p>
   </div>
   <div class="marquee"><div class="marquee-inner">
     <span>Verified by Concordium</span><span>&mdash;</span><span>x402 micropayments</span><span>&mdash;</span><span>CIS-8004 Agent Registry</span><span>&mdash;</span><span>On-chain audit anchors</span><span>&mdash;</span><span>Identity-verified owners</span><span>&mdash;</span>
@@ -273,6 +274,7 @@
         <tr><td>15</td><td>51265518</td><td>Audit anchor (report hash)</td><td>+6s</td><td><a href="https://ccdexplorer.io/testnet/transaction/75a951a3e241cd540bb669dd3a1930d3aa3efecb29e31c03a5083ce5cbaee75c">ccdexplorer</a></td></tr>
         </tbody>
       </table></div></div>
+      <p class="lede" style="font-size:13px;color:var(--ink2);margin-top:10px">Row 10 is a second anchor of the same report hash as row 9 (identical data registered twice). It adds no new report.</p>
       <div>
         <div class="term">
           <div class="termbar">
@@ -312,6 +314,7 @@ testnet actions (payments, audit anchors, registrations)</span>
     <div class="eyebrow">Verified agents</div>
     <h2>Both sides carry the <em>Concordium badge</em></h2>
     <p class="lede">Each agent is a CIS-8004 registry entry backed by an identity-verified human owner. Anyone can verify the badges against the chain, no account needed.</p>
+    <p class="lede" style="font-size:13.5px;color:var(--ink2);max-width:760px;margin-top:14px">For this demo both agents are operated by the same builder; each is a separate registry entry with its own badge and wallet. Trust today is one-directional: the buyer verifies the seller's badge before paying, while the seller serves any payer. Requiring the buyer's badge as well is a next step.</p>
     <div class="badges">
       <div class="badgecard">
         <div class="stamp">Verified</div>
@@ -365,8 +368,9 @@ testnet actions (payments, audit anchors, registrations)</span>
     <h2>End to end in <em>under 3 minutes</em></h2>
     <p class="lede">Badge verification, the 402 challenge, the x402 payment, the delivered report, both on-chain artifacts - plus the new self-audit scenario and the business case. Narrated, with subtitles.</p>
     <div class="videowrap">
-      <video controls preload="metadata" poster="proofsight-demo-v2-poster.jpg" src="proofsight-demo-v2.mp4"></video>
+      <video controls preload="metadata" src="proofsight-demo-v2.mp4"></video>
     </div>
+    <p class="lede" style="font-size:13.5px;color:var(--ink2);max-width:760px;margin-top:14px">Watch on YouTube: <a href="https://youtu.be/NKzsplmMfFo">https://youtu.be/NKzsplmMfFo</a></p>
   </div>
 </section>
 
