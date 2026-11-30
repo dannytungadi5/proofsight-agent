@@ -297,7 +297,7 @@ testnet actions (payments, audit anchors, registrations)</span>
 <span class="g">reportSha256 anchored on-chain (RegisterData)</span></div>
         </div>
         <p style="color:var(--ink2);font-size:14.5px;margin-top:22px">The analysis is real and so is what it found: payment and audit-anchor pairs settle
-        <b>6-36 seconds</b> apart (median gap 56s), and the two long gaps the report flags as anomalies are simply pauses between demo sessions.
+        <b>6-36 seconds</b> apart (median gap 56s), and the one long gap the report flags as an anomaly (4140s) is simply a pause between demo sessions.
         Reproduce the input: <code style="font:500 .9em var(--mono);background:var(--lime);padding:1px 7px;border-radius:5px">GET wallet-proxy.testnet.concordium.com/v1/accTransactions/&lt;seller&gt;</code> -
         then recompute the report's SHA-256 and compare it with the RegisterData payload in
         <a href="https://ccdexplorer.io/testnet/transaction/274ca3604145f5ea40e2b786c86670e3b6ad21c070c1bf8960ed3ce95c90f3a9">audit anchor 3</a>.
@@ -378,8 +378,8 @@ testnet actions (payments, audit anchors, registrations)</span>
     <div class="grid4">
       <div class="mcard"><h3><span class="n">01</span>A market the giants validated</h3><p>McKinsey sizes agentic commerce at $3-5 trillion globally by 2030; Morgan Stanley at $190-385 billion in the US alone. Google, Visa, Mastercard and Coinbase are all building these rails.</p></div>
       <div class="mcard"><h3><span class="n">02</span>Regulation creates the wedge</h3><p>The EU AI Act obliges automatic record-keeping for high-risk AI systems from 2 Dec 2027 (Article 12). Every ProofSight report already carries a tamper-proof on-chain audit anchor: what was produced, for whom, when.</p></div>
-      <div class="mcard"><h3><span class="n">03</span>Economics that hold at micro prices</h3><p>Priced per call - 1 CCD per report in this demo. Settlement costs a fraction of a cent, so margin per report stays above 95%. Market benchmarks: Coinbase charges $0.001/tx, Nevermined takes 1-2% of settlement.</p></div>
-      <div class="mcard"><h3><span class="n">04</span>Pricing plan</h3><p>Pay-per-report on mainnet at $0.01-0.05 (roughly 4-20 CCD today), subscription tiers for repeat buyers later. The audit anchor ships with every report - never a paid add-on.</p></div>
+      <div class="mcard"><h3><span class="n">03</span>Economics that hold at micro prices</h3><p>Priced per call - 1 CCD per report in this demo. Concordium fees are pegged to about one euro cent per transaction, so one report (payment settlement plus audit anchor) costs roughly 9-10 CCD (about $0.025) in fees today. At the $0.05 mainnet price that leaves roughly a 50% margin; a $0.01 tier would not cover fees, so we would not offer it. Market benchmarks: Coinbase charges $0.001/tx, Nevermined takes 1-2% of settlement.</p></div>
+      <div class="mcard"><h3><span class="n">04</span>Pricing plan</h3><p>Pay-per-report on mainnet at about $0.05 (roughly 20 CCD today), subscription tiers for repeat buyers later. The audit anchor ships with every report - never a paid add-on.</p></div>
     </div>
   </div>
 </section>
@@ -391,7 +391,7 @@ testnet actions (payments, audit anchors, registrations)</span>
     <p class="lede">This is not a testnet-only toy: every piece has a mainnet counterpart today.</p>
     <div class="grid4">
       <div class="mcard"><h3><span class="n">01</span>Config change, not a rebuild</h3><p>The Agent Registry (CIS-8004), the CIS-8 key registry and the badge flow are Concordium platform services that already exist on mainnet. Moving means switching the network parameter, contract addresses and identity flow.</p></div>
-      <div class="mcard"><h3><span class="n">02</span>Real economics</h3><p>1 CCD per report is real revenue on mainnet. Facilitator fee sponsorship (~0.05 CCD per settlement) is the seller's customer-acquisition cost and can be priced in.</p></div>
+      <div class="mcard"><h3><span class="n">02</span>Real economics</h3><p>On mainnet a report priced at about 20 CCD is real revenue. Facilitator fee sponsorship (about 5 CCD per settlement on testnet; Concordium fees are pegged to about one euro cent) is the seller's customer-acquisition cost and has to be priced in.</p></div>
       <div class="mcard"><h3><span class="n">03</span>Identity as a trust primitive</h3><p>On mainnet a buyer can require <code>badge_valid == true</code> - an identity-verified human behind the counterparty agent - before paying anything. That is unique to Concordium.</p></div>
       <div class="mcard"><h3><span class="n">04</span>What comes next</h3><p>Buyer-side badge policy hooks, dispute evidence built from the audit anchors, and payment in a Concordium PLT stablecoin once available.</p></div>
     </div>
