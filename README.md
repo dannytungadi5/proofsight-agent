@@ -57,8 +57,8 @@ verified agent-to-agent commerce in both directions.
   identity-verified owner, which is exactly what "trusted agents" need and
   what other chains don't offer natively.
 - **Micropayments that make sense**: x402 scheme `exact` on Concordium settles
-  a 1-CCD payment in seconds for a fraction of a cent, and the facilitator can
-  sponsor fees so agents don't need gas management.
+  a 1-CCD payment in seconds for about one euro cent in network fees, and the
+  facilitator can sponsor fees so agents don't need gas management.
 - **Compliance-ready audit trail**: RegisterData anchors give an EU AI Act
   style record-keeping trail for agent output with one cheap transaction.
 
@@ -112,7 +112,7 @@ anchored on-chain (see the evidence table), so the exact report that was sold
 is permanently provable.
 
 Findings from the real data: payment/anchor pairs settle 6-36 seconds apart
-(median gap 56s), and the only anomalies (|z| > 2) are the pauses between
+(median gap 56s), and the only anomaly (|z| > 2) is the pause between
 demo sessions.
 
 ```bash
@@ -141,10 +141,11 @@ node scripts/scenario-self-audit.mjs   # scenario 2: same flow on real chain dat
    change: `network: "mainnet"`, the mainnet CAIP-2 id, mainnet contract
    addresses from `contract_info`, and a mainnet identity (the same scripted
    identity flow works against the mainnet identity provider).
-2. **Real economics are already correct.** The demo charges 1 CCD per report.
-   On mainnet that is real revenue to the seller account; the facilitator
-   sponsorship (~0.05 CCD/settle on testnet) is the seller's customer-
-   acquisition cost and can be priced in.
+2. **Real economics, stated honestly.** The demo charges 1 CCD per report.
+   On mainnet a report priced at about $0.05 (roughly 20 CCD) is real revenue
+   to the seller account; the facilitator sponsorship (about 5 CCD/settle, plus
+   about 4.3 CCD for the audit anchor; Concordium fees are pegged to about one
+   euro cent) is the seller's customer-acquisition cost and must be priced in.
 3. **Identity is the differentiator we lean into.** Both agents are backed by
    an identity-verified human today on testnet; the same holds on mainnet,
    where it actually matters commercially (a buyer can require
@@ -160,4 +161,4 @@ node scripts/scenario-self-audit.mjs   # scenario 2: same flow on real chain dat
 - [x] CCDExplorer links: evidence table above
 - [x] Working end-to-end demo: x402 payment + badge verification + audit anchor, all finalised on testnet
 - [x] Path to mainnet: section above
-- [x] Demo video (1 min 40 s): https://dannytungadi5.github.io/proofsight-agent/docs/proofsight-demo.mp4 and embedded on https://proofsight.pages.dev
+- [x] Demo video (2 min 53 s): https://youtu.be/NKzsplmMfFo and embedded on https://proofsight.pages.dev
