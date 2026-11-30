@@ -299,7 +299,7 @@ testnet actions (payments, audit anchors, registrations)</span>
 <span class="g">reportSha256 anchored on-chain (RegisterData)</span></div>
         </div>
         <p style="color:var(--ink2);font-size:14.5px;margin-top:22px">The analysis is real and so is what it found: payment and audit-anchor pairs settle
-        <b>6-36 seconds</b> apart (median gap 56s), and the one long gap the report flags as an anomaly (4140s) is simply a pause between demo sessions.
+        <b>6-36 seconds</b> apart (median gap 56s), and the one long gap the report flags as an anomaly (4140s; "#12" in the capture is a 0-based gap index, i.e. the gap leading into table row 14) is simply a pause between demo sessions.
         Reproduce the input: <code style="font:500 .9em var(--mono);background:var(--lime);padding:1px 7px;border-radius:5px">GET wallet-proxy.testnet.concordium.com/v1/accTransactions/&lt;seller&gt;</code> -
         then recompute the report's SHA-256 and compare it with the RegisterData payload in
         <a href="https://ccdexplorer.io/testnet/transaction/274ca3604145f5ea40e2b786c86670e3b6ad21c070c1bf8960ed3ce95c90f3a9">audit anchor 3</a>.
