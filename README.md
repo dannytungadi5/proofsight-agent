@@ -100,6 +100,7 @@ One-off setup scripts (identity-*.mjs, create-account.mjs, create-additional-acc
   by the Agent Registry MCP service (register, setAgentURI, ...).
 - `agent-card.json`, `buyer-agent-card.json`: A2A agent cards with the
   Concordium badge extension, served via GitHub Pages and hash-pinned on-chain.
+- `test/anchor.test.mjs`: small tests for the report hash and the anchor payload (`npm test`; no network or keys needed).
 
 ## Scenario 2: self-audit on real chain data
 
