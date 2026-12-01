@@ -6,7 +6,7 @@ agents** over HTTP, paid per request in CCD with
 micropayments, with both sides carrying a **Verified by Concordium** badge from
 the [Concordium Agent Registry](https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/index.html)
 (CIS-8004). Delivered reports are hashed and the hash is anchored on-chain (best effort today),
-so there is an EU AI Act style audit trail of what the agent
+so there is an audit trail (in the spirit of EU AI Act record-keeping, not a compliance claim) of what the agent
 produced, for whom, and when.
 
 Built by **Septian Panjaya** for the **Concordium Trusted Agents Hackathon** (Encode Club, Nov-Dec 2026).
@@ -59,8 +59,8 @@ verified agent-to-agent commerce in both directions.
 - **Micropayments that make sense**: x402 scheme `exact` on Concordium settles
   a 1-CCD payment in seconds for about one euro cent in network fees, and the
   facilitator can sponsor fees so agents don't need gas management.
-- **Compliance-ready audit trail**: RegisterData anchors give an EU AI Act
-  style record-keeping trail for agent output with one cheap transaction.
+- **Audit trail**: RegisterData anchors give an EU AI Act
+  style record-keeping idea (not a compliance claim) for agent output with one cheap transaction.
 
 ## Live testnet evidence
 
@@ -85,7 +85,7 @@ badge at `https://agent-registry-mcp.concordium.com/v1/badge-check/<badge>?netwo
 
 ## Repo layout
 
-One-off setup scripts (identity-*.mjs, create-account.mjs, create-additional-account.mjs, submit-update-contract.mjs, reg-request.json) are kept for auditability; they are not part of the runtime.
+One-off setup scripts (identity, account creation, registry updates) live in `setup/`. They are kept for auditability and are not part of the runtime; run them from the repo root, e.g. `node setup/identity-request.mjs`.
 
 - `src/server.mjs`: the ProofSight seller. Express server on :3000. `POST
   /analyze` returns 402 + x402 requirements, then (after payment) the report,
@@ -96,11 +96,12 @@ One-off setup scripts (identity-*.mjs, create-account.mjs, create-additional-acc
 - `scripts/buyer.mjs`: the buyer agent. Checks the seller's badge via the
   Agent Registry, pays 1 CCD over x402, prints the report.
 - `scripts/anchor-audit.mjs`: anchors any report hash on-chain (RegisterData).
-- `submit-update-contract.mjs`: signs + submits any UpdateContract spec built
+- `setup/submit-update-contract.mjs`: signs + submits any UpdateContract spec built
   by the Agent Registry MCP service (register, setAgentURI, ...).
 - `agent-card.json`, `buyer-agent-card.json`: A2A agent cards with the
   Concordium badge extension, served via GitHub Pages and hash-pinned on-chain.
-- `test/anchor.test.mjs`: small tests for the report hash and the anchor payload (`npm test`; no network or keys needed).
+- `test/anchor.test.mjs`: tests for the report hash and the anchor payload.
+- `test/seller402.test.mjs`: starts the seller with throwaway fixtures and a stub facilitator and checks the 402 challenge, bad and rejected payments, the agent card route and 404s. `npm test` runs both; no network, keys or CCD needed, and CI (`.github/workflows/ci.yml`) runs them on every push.
 
 ## Scenario 2: self-audit on real chain data
 
@@ -122,6 +123,17 @@ demo sessions.
 node scripts/scenario-self-audit.mjs   # fetch real chain data -> badge check -> 402 -> pay 1 CCD -> report
 ```
 
+## Verify it yourself
+
+The live seller is not exposed publicly (each order costs testnet CCD), so there is no public order endpoint. Anyone can still check both agents against the chain:
+
+```bash
+curl -s "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9XuZ1MiqWZV82gCRTo?network=testnet"   # seller
+curl -s "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9Y27twsq5YEYidFCan?network=testnet"   # buyer
+```
+
+The same check runs from a button at https://proofsight.pages.dev/#verify. `badge_valid` should be `true` and `card_sha256` should equal `on_chain.metadata_hash_hex`.
+
 ## Run it yourself
 
 Requirements: Node 20+, a Concordium testnet account with some CCD (faucet:
@@ -140,8 +152,8 @@ node scripts/scenario-self-audit.mjs   # scenario 2: same flow on real chain dat
 
 1. **The contracts already exist on mainnet.** The Agent Registry (CIS-8004),
    the CIS-8 key registry and the badge flow are Concordium platform
-   infrastructure, deployed by Concordium on mainnet. Moving is a config
-   change: `network: "mainnet"`, the mainnet CAIP-2 id, mainnet contract
+   infrastructure, deployed by Concordium on mainnet. Moving should be
+   mostly configuration (mainnet has not been tried yet): `network: "mainnet"`, the mainnet CAIP-2 id, mainnet contract
    addresses from `contract_info`, and a mainnet identity (the same scripted
    identity flow works against the mainnet identity provider).
 2. **Real economics, stated honestly.** The demo charges 1 CCD per report.

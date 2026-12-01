@@ -5,12 +5,12 @@ import http from 'node:http';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import * as ccd from '@concordium/web-sdk';
-import { roleAccount, grpcClient, BADGE, NETWORK } from './accounts.mjs';
+import { roleAccount, grpcClient, BADGE, NETWORK, ROOT } from './accounts.mjs';
 
 const seller = roleAccount('seller');
 const FACILITATOR_URL = process.env.FACILITATOR_URL ?? 'http://localhost:8402';
 const PRICE_MICRO_CCD = '1000000'; // 1 CCD
-const AUDIT_FILE = new URL('../out/audit-log.json', import.meta.url).pathname;
+const AUDIT_FILE = new URL('out/audit-log.json', ROOT).pathname;
 const CARD_FILE = new URL('../agent-card.json', import.meta.url).pathname;
 
 let audit = [];
@@ -26,7 +26,7 @@ function paymentRequirements() {
         asset: 'CCD',
         payTo: seller.address,
         maxTimeoutSeconds: 120,
-        extra: { feePayer: JSON.parse(fs.readFileSync(new URL('../out/account-facilitator.json', import.meta.url), 'utf8')).address },
+        extra: { feePayer: JSON.parse(fs.readFileSync(new URL('out/account-facilitator.json', ROOT), 'utf8')).address },
     };
 }
 

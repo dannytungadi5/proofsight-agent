@@ -1,17 +1,28 @@
 {
-  "name": "concordium-hackathon",
+  "name": "proofsight-agent",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "ProofSight: a data-analysis agent that sells reports over x402 micropayments on Concordium testnet, with registry badges and on-chain audit anchors.",
   "scripts": {
-    "test": "node --test test/anchor.test.mjs"
+    "test": "node --test test/*.test.mjs"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "concordium",
+    "x402",
+    "ai-agents",
+    "cis-8004"
+  ],
+  "author": "Septian Panjaya",
+  "license": "MIT",
   "dependencies": {
     "@concordium/node-sdk": "^9.5.3",
     "@concordium/web-sdk": "^12.0.3",
     "@x402/concordium": "^2.32.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dannytungadi5/proofsight-agent.git"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

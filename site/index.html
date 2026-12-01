@@ -124,6 +124,10 @@
   .badgecard .bid{font:500 13px var(--mono);color:var(--green);word-break:break-all;background:var(--paper2);display:inline-block;padding:5px 10px;border-radius:6px}
   .badgecard .meta{display:flex;align-items:center;gap:9px;margin-top:18px;font:500 12.5px var(--mono);color:var(--green)}
   .stamp{position:absolute;top:26px;right:26px;font:700 10.5px var(--mono);letter-spacing:.14em;color:var(--green);border:1.5px solid var(--green);border-radius:4px;padding:5px 9px;transform:rotate(6deg);text-transform:uppercase;background:rgba(217,242,79,.35)}
+  .vy{display:grid;gap:14px;margin-top:22px}
+  .vy button{font:600 13px var(--mono);letter-spacing:.04em;text-transform:uppercase;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:8px;padding:12px 18px;cursor:pointer;width:fit-content}
+  .vy button:disabled{opacity:.5;cursor:wait}
+  .vy pre{margin:0;font:500 12.5px var(--mono);background:var(--paper2);border:1px solid var(--line2);border-radius:8px;padding:14px 16px;white-space:pre-wrap;word-break:break-all}
   .verifyline{margin-top:22px;font:500 12.5px var(--mono);color:var(--ink2);background:var(--paper2);border:1px dashed var(--line2);border-radius:8px;padding:13px 16px;word-break:break-all}
 
   /* evidence */
@@ -170,6 +174,7 @@
       <a href="#scenario2">Self-audit</a>
       <a href="#agents">Agents</a>
       <a href="#evidence">Evidence</a>
+      <a href="#verify">Verify</a>
       <a href="#video">Demo</a>
       <a href="#business">Business</a>
       <a href="#mainnet">Mainnet</a>
@@ -335,6 +340,36 @@ testnet actions (payments, audit anchors, registrations)</span>
   </div>
 </section>
 
+<section id="verify" style="background:var(--paper2)">
+  <div class="wrap">
+    <div class="eyebrow">Verify it yourself</div>
+    <h2>Check both badges <em>live</em>, from this page</h2>
+    <p class="lede">The seller server is not open to the public (every call costs real testnet CCD), so judges cannot place an order. What you can do is ask Concordium's public Agent Registry service about both agents right now. The button below calls it from your browser and shows the verdict, the on-chain status and whether the agent card's SHA-256 equals the hash pinned on-chain.</p>
+    <div class="vy">
+      <button id="vbtn" type="button">Run live badge check</button>
+      <pre id="vout">Not run yet.</pre>
+      <div class="verifyline">curl -s "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9XuZ1MiqWZV82gCRTo?network=testnet"<br>sha256sum agent-card.json   # compare with card_sha256 / metadata_hash_hex</div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var B=[["ProofSight (seller)","JyP9XuZ1MiqWZV82gCRTo"],["ProofSight Buyer","JyP9Y27twsq5YEYidFCan"]];
+  var btn=document.getElementById('vbtn'),out=document.getElementById('vout');
+  btn.addEventListener('click',function(){
+    btn.disabled=true;out.textContent='Asking the Agent Registry...';
+    Promise.all(B.map(function(b){
+      return fetch('https://agent-registry-mcp.concordium.com/v1/badge-check/'+b[1]+'?network=testnet').then(function(r){return r.json();}).then(function(j){
+        var oc=j.on_chain||{};
+        return b[0]+' ['+b[1]+']\n  badge_valid: '+j.badge_valid+'\n  token_id: '+j.token_id+'  status: '+oc.status+'\n  card sha256 matches on-chain hash: '+(j.checks&&j.checks.hash_matches_on_chain)+'\n  card_sha256: '+j.card_sha256+'\n  issues: '+((j.issues||[]).length?JSON.stringify(j.issues):'none');
+      });
+    })).then(function(r){out.textContent=r.join('\n\n')+'\n\nLive answer from agent-registry-mcp.concordium.com at '+new Date().toISOString();})
+    .catch(function(e){out.textContent='Could not reach the registry service from this browser ('+e.message+'). Use the curl line below instead.';})
+    .then(function(){btn.disabled=false;});
+  });
+})();
+</script>
+
 <section id="evidence">
   <div class="wrap">
     <div class="eyebrow">Live testnet evidence</div>
@@ -380,8 +415,8 @@ testnet actions (payments, audit anchors, registrations)</span>
     <h2>A business, <em>not just a demo</em></h2>
     <p class="lede">Honest status: zero users today, testnet only. What is already proven: the rails, the unit economics, and the audit trail regulators will demand.</p>
     <div class="grid4">
-      <div class="mcard"><h3><span class="n">01</span>A market the giants validated</h3><p>McKinsey sizes agentic commerce at $3-5 trillion globally by 2030; Morgan Stanley at $190-385 billion in the US alone. Google, Visa, Mastercard and Coinbase are all building these rails.</p></div>
-      <div class="mcard"><h3><span class="n">02</span>Regulation creates the wedge</h3><p>The EU AI Act obliges automatic record-keeping for high-risk AI systems from 2 Dec 2027 (Article 12). Delivered ProofSight reports are hash-anchored on-chain today (best-effort): what was produced, for whom, when.</p></div>
+      <div class="mcard"><h3><span class="n">01</span>A market the giants validated</h3><p>Analyst houses such as McKinsey and Morgan Stanley have published large market estimates for agentic commerce (figures vary by report, and we have not independently verified them). Google, Visa, Mastercard and Coinbase are all building payment rails for agents.</p></div>
+      <div class="mcard"><h3><span class="n">02</span>Regulation creates the wedge</h3><p>The EU AI Act (Article 12) requires automatic record-keeping for high-risk AI systems; the application date is still being adjusted, so check the current timeline. Delivered ProofSight reports are hash-anchored on-chain today (best-effort): what was produced, for whom, when.</p></div>
       <div class="mcard"><h3><span class="n">03</span>Economics that hold at micro prices</h3><p>Priced per call - 1 CCD per report in this demo. Concordium fees are pegged to about one euro cent per transaction, so one report (payment settlement plus audit anchor) costs roughly 9-10 CCD (about $0.025) in fees today. At the $0.05 mainnet price that leaves roughly a 50% margin; a $0.01 tier would not cover fees, so we would not offer it. Market benchmarks: Coinbase charges $0.001/tx, Nevermined takes 1-2% of settlement.</p></div>
       <div class="mcard"><h3><span class="n">04</span>Pricing plan</h3><p>Pay-per-report on mainnet at about $0.05 (roughly 20 CCD today), subscription tiers for repeat buyers later. The audit anchor is part of each report, never a paid add-on (best-effort today).</p></div>
     </div>
@@ -394,7 +429,7 @@ testnet actions (payments, audit anchors, registrations)</span>
     <h2>Built on infrastructure that <em>already ships</em></h2>
     <p class="lede">This is not a testnet-only toy: every piece has a mainnet counterpart today.</p>
     <div class="grid4">
-      <div class="mcard"><h3><span class="n">01</span>Config change, not a rebuild</h3><p>The Agent Registry (CIS-8004), the CIS-8 key registry and the badge flow are Concordium platform services that already exist on mainnet. Moving means switching the network parameter, contract addresses and identity flow.</p></div>
+      <div class="mcard"><h3><span class="n">01</span>A migration, not a rewrite</h3><p>The Agent Registry (CIS-8004), the CIS-8 key registry and the badge flow are Concordium platform services that also exist on mainnet. The code changes are mostly the network parameter, contract addresses and the identity flow. Mainnet has not been tried yet, so expect testing work.</p></div>
       <div class="mcard"><h3><span class="n">02</span>Real economics</h3><p>On mainnet a report priced at about 20 CCD is real revenue. Facilitator fee sponsorship (about 5 CCD per settlement on testnet; Concordium fees are pegged to about one euro cent) is the seller's customer-acquisition cost and has to be priced in.</p></div>
       <div class="mcard"><h3><span class="n">03</span>Identity as a trust primitive</h3><p>On mainnet a buyer can require <code>badge_valid == true</code> - an identity-verified human behind the counterparty agent - before paying anything. That is unique to Concordium.</p></div>
       <div class="mcard"><h3><span class="n">04</span>What comes next</h3><p>Buyer-side badge policy hooks, dispute evidence built from the audit anchors, and payment in a Concordium PLT stablecoin once available.</p></div>
